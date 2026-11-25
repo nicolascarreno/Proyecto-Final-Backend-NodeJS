@@ -1,4 +1,5 @@
-import { listProducts, findProduct } from "../services/productService.js";
+import { type } from "firebase/firestore/pipelines";
+import { listProducts, findProduct, addProduct } from "../services/productService.js";
 
 export const getProducts = async (req, res) => {
   try {
@@ -19,5 +20,32 @@ export const getProduct = async (req, res) => {
     res.json(product);
   } catch (error) {
     res.status(500).json({ error: "Error al obtener productos" });
+  }
+};
+
+export const postProduct = async (req, res) => {
+  try {
+    const { titulo, precio, descripcion, categoria } = req.body ?? {};
+
+    if (
+      typeof titulo !== "string" ||
+      !titulo.trim() ||
+      typeof precio !== "number" ||
+      precio <= 0 ||
+      (typeof descripcion !== "string" && typeof descripcion !== undefined) ||
+      (typeof categoria !== "string" && typeof categoria !== undefined)
+    ) {
+      return res.status(400).json({
+        error: "Título y precio válidos son obligatorios. Descripcion y categoria deben texto si se envian",
+      });
+    }
+
+    const product = await addProduct({ titulo, precio, descripcion, categoria });
+
+    res.status(201).json({ message: "Producto creado correctamente", product });
+  } catch (error) {
+    res.status(500).json({
+      error: "Error al crear libro",
+    });
   }
 };

@@ -25,3 +25,12 @@ export const getProductById = async (id) => {
     id: snapshot.id,
   };
 };
+
+export const createProduct = async (data) => {
+  const reference = await addDoc(productsCollection, data);
+
+  return {
+    ...data,
+    id: reference.id,
+  };
+};
