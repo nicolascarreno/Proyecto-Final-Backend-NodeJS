@@ -11,3 +11,17 @@ export const getAllProducts = async () => {
     id: item.id,
   }));
 };
+
+export const getProductById = async (id) => {
+  const reference = doc(db, "products", id);
+  const snapshot = await getDoc(reference);
+
+  if (!snapshot.exists()) {
+    return null;
+  }
+
+  return {
+    ...snapshot.data(),
+    id: snapshot.id,
+  };
+};
