@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import productRouter from "./src/routes/productRoutes.js";
+import authRouter from "./src/routes/authRouter.js";
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.get("/", (req, res) => {
     res.json({ message: "API funcionando" });
 }) 
 app.use("/api/products", productRouter);
+app.use("/api/auth", authRouter);
 
 const PORT = process.env.PORT;
 
