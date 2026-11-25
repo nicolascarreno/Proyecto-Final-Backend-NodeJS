@@ -34,3 +34,20 @@ export const createProduct = async (data) => {
     id: reference.id,
   };
 };
+
+export const deleteProduct = async (id) => {
+  const reference = doc(db, "products", id);
+
+  const snapshot = await getDoc(reference);
+
+  if (!snapshot.exists()) {
+    return null;
+  }
+
+  await deleteDoc(reference);
+
+  return {
+    ...snapshot.data(),
+    id: snapshot.id,
+  };
+};

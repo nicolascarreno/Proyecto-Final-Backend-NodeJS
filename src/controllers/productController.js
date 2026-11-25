@@ -1,5 +1,5 @@
 import { type } from "firebase/firestore/pipelines";
-import { listProducts, findProduct, addProduct } from "../services/productService.js";
+import { listProducts, findProduct, addProduct, removeProduct } from "../services/productService.js";
 
 export const getProducts = async (req, res) => {
   try {
@@ -46,6 +46,28 @@ export const postProduct = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       error: "Error al crear libro",
+    });
+  }
+};
+
+export const removeProductById = async (req, res) => {
+  try {
+    const product = await removeProduct(req.params.id);
+
+    if (!product) {
+      return res.status(404).json({
+        error: "Producto no encontrado",
+      });
+    }
+
+    res.json({
+      message: "Producto eliminado",
+      product,
+    });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      error: "Error al eliminar producto",
     });
   }
 };

@@ -1,4 +1,4 @@
-import { getAllProducts, getProductById, createProduct } from "../models/productModel.js";
+import { getAllProducts, getProductById, createProduct, deleteProduct } from "../models/productModel.js";
 
 export const listProducts = async () => {
   return await getAllProducts();
@@ -11,3 +11,7 @@ export const findProduct = async (id) => {
 export const addProduct = async (product) => {
   return await createProduct(product);
 };
+
+export const removeProduct = async (id) => {
+  return await deleteProduct(id);
+}
