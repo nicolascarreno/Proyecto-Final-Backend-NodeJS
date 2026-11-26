@@ -25,27 +25,27 @@ export const getProduct = async (req, res) => {
 
 export const postProduct = async (req, res) => {
   try {
-    const { titulo, precio, descripcion, categoria } = req.body ?? {};
+    const { nombre, precio, descripcion, categoria } = req.body ?? {};
 
     if (
-      typeof titulo !== "string" ||
-      !titulo.trim() ||
+      typeof nombre !== "string" ||
+      !nombre.trim() ||
       typeof precio !== "number" ||
       precio <= 0 ||
       (typeof descripcion !== "string" && typeof descripcion !== undefined) ||
       (typeof categoria !== "string" && typeof categoria !== undefined)
     ) {
       return res.status(400).json({
-        error: "Título y precio válidos son obligatorios. Descripcion y categoria deben texto si se envian",
+        error: "Nombre y precio válidos son obligatorios. Descripcion y categoria deben texto si se envian",
       });
     }
 
-    const product = await addProduct({ titulo, precio, descripcion, categoria });
+    const product = await addProduct({ nombre, precio, descripcion, categoria });
 
     res.status(201).json({ message: "Producto creado correctamente", product });
   } catch (error) {
     res.status(500).json({
-      error: "Error al crear libro",
+      error: "Error al crear producto",
     });
   }
 };
