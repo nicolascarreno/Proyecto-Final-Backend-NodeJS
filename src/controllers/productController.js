@@ -1,4 +1,3 @@
-import { type } from "firebase/firestore/pipelines";
 import { listProducts, findProduct, addProduct, removeProduct } from "../services/productService.js";
 
 export const getProducts = async (req, res) => {
